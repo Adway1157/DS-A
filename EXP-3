@@ -1,263 +1,231 @@
-Tutorial No:3
+#include<stdio.h>
+void bubble(int a[], int n) {
+    int i, j, temp;
 
-Tutorial Title:Perform Bubble Sort, Selection Sort, Insertion Sort, Quick Sort, and Merge Sort using C.
-Name of Student: Adway Kulkarni
-Class: ET                     Div:3                        PRN No:B25ET1169                     Batch:B
-_________________________________________________
-Program :
-#include <stdio.h>
-#include <stdlib.h>
-
-int enterarray(int input[]);
-void bubblesort(int input[], int output[], int n);
-void selectionsort(int input[], int output[], int n);
-void insertionsort(int input[], int output[], int n);
-void quicksort(int input[], int output[], int l, int h);
-int partition(int arr[], int l, int h);
-void mergesort(int input[], int output[], int l, int h);
-void merge(int arr[], int l, int m, int r);
-void swap(int *a, int *b);
-
-int main()
-{
-    int choice, i = 0, n = 0;
-    int arr[100], bs[100], ss[100], qs[100], is[100], ms[100];
-
-    do
-    {
-        printf("\n\t\t\t# SORTING OPERATIONS #");
-        printf("\n------------------------------------------");
-        printf("\n1. Insert an array");
-        printf("\n2. Bubble sort the array");
-        printf("\n3. Selection sort the array");
-        printf("\n4. Quick sort the array");
-        printf("\n5. Insertion sort the array");
-        printf("\n6. Merge sort the array");
-        printf("\n7. Exit");
-        printf("\n\nEnter your choice : ");
-        if (scanf("%d", &choice) != 1) break;
-
-        switch (choice)
-        {
-            case 1:
-                n = enterarray(arr);
-                break;
-
-            case 2:
-                if (n <= 0) { printf("Please insert an array first!\n"); break; }
-                bubblesort(arr, bs, n);
-                printf("The bubble sorted array is: ");
-                for (i = 0; i < n; i++) printf("%d ", bs[i]);
-                printf("\n");
-                break;
-
-            case 3:
-                if (n <= 0) { printf("Please insert an array first!\n"); break; }
-                selectionsort(arr, ss, n);
-                printf("The selection sorted array is: ");
-                for (i = 0; i < n; i++) printf("%d ", ss[i]);
-                printf("\n");
-                break;
-
-            case 4:
-                if (n <= 0) { printf("Please insert an array first!\n"); break; }
-                quicksort(arr, qs, 0, n - 1);
-                printf("The quick sorted array is: ");
-                for (i = 0; i < n; i++) printf("%d ", qs[i]);
-                printf("\n");
-                break;
-
-            case 5:
-                if (n <= 0) { printf("Please insert an array first!\n"); break; }
-                insertionsort(arr, is, n);
-                printf("The insertion sorted array is: ");
-                for (i = 0; i < n; i++) printf("%d ", is[i]);
-                printf("\n");
-                break;
-
-            case 6:
-                if (n <= 0) { printf("Please insert an array first!\n"); break; }
-                mergesort(arr, ms, 0, n - 1);
-                printf("The merge sorted array is: ");
-                for (i = 0; i < n; i++) printf("%d ", ms[i]);
-                printf("\n");
-                break;
-
-            case 7:
-                return 0;
-
-            default:
-                printf("\nInvalid Choice!\n");
-        }
-    } while (1);
-
-    return 0;
-}
-
-int enterarray(int input[])
-{
-    int i, n;
-    printf("Enter length of the array (max 100): ");
-    scanf("%d", &n);
-    if (n > 100) n = 100;
-    if (n <= 0)
-    {
-        printf("Invalid array length!\n");
-        return 0;
-    }
-    printf("Enter elements of the array: ");
-    for (i = 0; i < n; i++)
-    {
-        scanf("%d", &input[i]);
-    }
-    return n;
-}
-
-void swap(int *a, int *b)
-{
-    int temp = *a;
-    *a = *b;
-    *b = temp;
-}
-
-void bubblesort(int input[], int output[], int n)
-{
-    int i, j;
-    for (i = 0; i < n; i++) output[i] = input[i];
-    for (i = 0; i < n - 1; i++)
-    {
-        for (j = 0; j < n - 1 - i; j++)
-        {
-            if (output[j] > output[j + 1])
-            {
-                swap(&output[j], &output[j + 1]);
+    for(i = 0; i < n - 1; i++) {
+        for(j = 0; j < n - i - 1; j++) {
+            if(a[j] > a[j+1]) {
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
             }
         }
     }
-}
 
-void selectionsort(int input[], int output[], int n)
-{
-    int i, j, minindex;
-    for (i = 0; i < n; i++) output[i] = input[i];
-    for (i = 0; i < n - 1; i++)
-    {
-        minindex = i;
-        for (j = i + 1; j < n; j++)
-        {
-            if (output[j] < output[minindex])
-            {
-                minindex = j;
-            }
-        }
-        swap(&output[i], &output[minindex]);
+    printf("\nThe sorted array is : ");
+    for(i = 0; i < n; i++) {
+        printf("\t%d", a[i]);
     }
 }
 
-void insertionsort(int input[], int output[], int n)
-{
-    int i, j, key;
-    for (i = 0; i < n; i++) output[i] = input[i];
-    for (i = 1; i < n; i++)
-    {
-        key = output[i];
+
+void insert(int a[], int n) {
+    int i, j, temp;
+
+    for(i = 1; i < n; i++) {
+        temp = a[i];
         j = i - 1;
-        while (j >= 0 && output[j] > key)
-        {
-            output[j + 1] = output[j];
-            j--;
+
+        while(j >= 0 && a[j] > temp) {
+            a[j+1] = a[j];
+            j = j - 1;
         }
-        output[j + 1] = key;
+
+        a[j+1] = temp;
+    }
+
+    printf("\nThe sorted array is : ");
+    for(i = 0; i < n; i++) {
+        printf("\t%d", a[i]);
     }
 }
 
-int partition(int arr[], int l, int h)
-{
-    int pivot = arr[h];
-    int i = l - 1, j;
-    for (j = l; j < h; j++)
-    {
-        if (arr[j] < pivot)
-        {
-            i++;
-            swap(&arr[i], &arr[j]);
+
+void selection(int a[], int n) {
+    int i, j, min, temp;
+
+    for(i = 0; i < n - 1; i++) {
+        min = i;
+
+        for(j = i + 1; j < n; j++) {
+            if(a[j] < a[min])
+                min = j;
         }
-    }
-    swap(&arr[i + 1], &arr[h]);
-    return (i + 1);
-}
 
-void quicksort(int input[], int output[], int l, int h)
-{
-    int i;
-    if (l == 0 && input != output)
-    {
-        for (i = 0; i <= h; i++) output[i] = input[i];
+        temp = a[i];
+        a[i] = a[min];
+        a[min] = temp;
     }
-    if (l < h)
-    {
-        int pi = partition(output, l, h);
-        quicksort(output, output, l, pi - 1);
-        quicksort(output, output, pi + 1, h);
+
+    printf("\nThe sorted array is : ");
+    for(i = 0; i < n; i++) {
+        printf("\t%d", a[i]);
     }
 }
 
-void merge(int arr[], int l, int m, int r)
-{
+void merge(int a[], int low, int mid, int high) {
     int i, j, k;
-    int n1 = m - l + 1;
-    int n2 = r - m;
+    int b[100];
 
-    int L[100], R[100];
+    i = low;
+    j = mid + 1;
+    k = low;
 
-    for (i = 0; i < n1; i++) L[i] = arr[l + i];
-    for (j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
-
-    i = 0;
-    j = 0;
-    k = l;
-    while (i < n1 && j < n2)
-    {
-        if (L[i] <= R[j])
-        {
-            arr[k] = L[i];
+    while(i <= mid && j <= high) {
+        if(a[i] < a[j]) {
+            b[k] = a[i];
             i++;
         }
-        else
-        {
-            arr[k] = R[j];
+        else {
+            b[k] = a[j];
             j++;
         }
         k++;
     }
 
-    while (i < n1)
-    {
-        arr[k] = L[i];
+    while(i <= mid) {
+        b[k] = a[i];
         i++;
         k++;
     }
 
-    while (j < n2)
-    {
-        arr[k] = R[j];
+    while(j <= high) {
+        b[k] = a[j];
         j++;
         k++;
     }
+
+    for(i = low; i <= high; i++) {
+        a[i] = b[i];
+    }
 }
 
-void mergesort(int input[], int output[], int l, int h)
-{
+void mergeSort(int a[], int low, int high) {
+    int mid;
+
+    if(low < high) {
+        mid = (low + high) / 2;
+
+        mergeSort(a, low, mid);
+        mergeSort(a, mid + 1, high);
+
+        merge(a, low, mid, high);
+    }
+}
+
+int partition(int a[], int low, int high) {
+    int pivot, i, j, temp;
+
+    pivot = a[low];
+    i = low + 1;
+    j = high;
+
+    while(i <= j) {
+
+        while(i <= high && a[i] <= pivot)
+            i++;
+
+        while(a[j] > pivot)
+            j--;
+
+        if(i < j) {
+            temp = a[i];
+            a[i] = a[j];
+            a[j] = temp;
+        }
+    }
+
+    temp = a[low];
+    a[low] = a[j];
+    a[j] = temp;
+
+    return j;
+}
+
+void quickSort(int a[], int low, int high) {
+    int p;
+
+    if(low < high) {
+        p = partition(a, low, high);
+
+        quickSort(a, low, p - 1);
+        quickSort(a, p + 1, high);
+    }
+}
+
+
+int main() {
     int i;
-    if (l == 0 && input != output)
-    {
-        for (i = 0; i <= h; i++) output[i] = input[i];
+    int choice;
+    int n;
+
+    printf("\nEnter the size of array: ");
+    scanf("%d", &n);
+
+    int a[n];
+
+    printf("\nEnter the %d elements : ", n);
+
+    for(i = 0; i < n; i++) {
+        printf("\nEnter element %d: ", i + 1);
+        scanf("%d", &a[i]);
     }
-    if (l < h)
-    {
-        int m = l + (h - l) / 2;
-        mergesort(output, output, l, m);
-        mergesort(output, output, m + 1, h);
-        merge(output, l, m, h);
+
+    printf("\n\n===Methods Available to Sort===");
+
+    printf("\n1. Bubble Sort");
+    printf("\n2. Insertion Sort");
+    printf("\n3. Selection Sort");
+    printf("\n4. Merge Sort");
+    printf("\n5. Quick Sort");
+    printf("\n6. Exit");
+
+    do {
+    printf("\n\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    switch(choice) {
+
+    case 1:
+    bubble(a, n);
+    break;
+
+    case 2:
+    insert(a, n);
+    break;
+
+    case 3:
+    selection(a, n);
+    break;
+
+    case 4:
+    mergeSort(a, 0, n - 1);
+
+    printf("\nThe sorted array is : ");
+    for(i = 0; i < n; i++) {
+    printf("\t%d", a[i]);
     }
+    break;
+
+    case 5:
+    quickSort(a, 0, n - 1);
+
+    printf("\nThe sorted array is : ");
+    for(i = 0; i < n; i++) {
+    printf("\t%d", a[i]);
+    }
+    break;
+
+    case 6:
+    printf("\nExiting Program....\n");
+    break;
+
+    default:
+    printf("\nEnter a valid choice.");
+    break;
+    }
+
+    } while(choice != 6);
+
+    return 0;
 }
